@@ -1,0 +1,342 @@
+{
+  "info": {
+    "_postman_id": "cacd0a15-884a-4568-bb29-797ece0033ba",
+    "name": "Stock Application API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "29810875"
+  },
+  "item": [
+    {
+      "name": "Get Access Token (Full Control)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"save environment variable\", ()=> {    \r",
+              "    pm.response.to.have.status(200)    \r",
+              "    var response = pm.response.json()  \r",
+              "    pm.collectionVariables.set(\"access_token\", response.access_token);\r",
+              "})  "
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "client_id",
+              "value": "stockapp-full-control-api",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "cnthWPaGN31are0vL9hXpjgtB0k5TDTM",
+              "type": "text"
+            },
+            {
+              "key": "scope",
+              "value": "openid email profile address",
+              "type": "text"
+            },
+            {
+              "key": "grant_type",
+              "value": "client_credentials",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_token_url}}/realms/stockapp/protocol/openid-connect/token",
+          "host": [
+            "{{base_token_url}}"
+          ],
+          "path": [
+            "realms",
+            "stockapp",
+            "protocol",
+            "openid-connect",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Access Token (Read)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"save environment variable\", ()=> {    \r",
+              "    pm.response.to.have.status(200)    \r",
+              "    var response = pm.response.json()  \r",
+              "    pm.collectionVariables.set(\"access_token\", response.access_token);\r",
+              "})  "
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "client_id",
+              "value": "stockapp-read-api",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "cbBeoXtAJcyTQBkBSsWzcPdXReC0LxCL",
+              "type": "text"
+            },
+            {
+              "key": "scope",
+              "value": "openid email profile address",
+              "type": "text"
+            },
+            {
+              "key": "grant_type",
+              "value": "client_credentials",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_token_url}}/realms/stockapp/protocol/openid-connect/token",
+          "host": [
+            "{{base_token_url}}"
+          ],
+          "path": [
+            "realms",
+            "stockapp",
+            "protocol",
+            "openid-connect",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Available Stocks",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_application_url}}/stock-data/stocks/",
+          "host": [
+            "{{base_application_url}}"
+          ],
+          "path": [
+            "stock-data",
+            "stocks",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Stock Details (Symbol / Exchange)",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_application_url}}/stock-data/stocks/symbol/AAPL/exchange/NASDAQ",
+          "host": [
+            "{{base_application_url}}"
+          ],
+          "path": [
+            "stock-data",
+            "stocks",
+            "symbol",
+            "AAPL",
+            "exchange",
+            "NASDAQ"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Stock Details (Id)",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_application_url}}/stock-data/stocks/1",
+          "host": [
+            "{{base_application_url}}"
+          ],
+          "path": [
+            "stock-data",
+            "stocks",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Save Stock Data",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"symbol\": \"AAPL\",  \r\n    \"interval\": \"1min\",\r\n    \"currency\": \"USD\",\r\n    \"exchange\": \"NASDAQ\",\r\n    \"type\": \"Common Stock\",\r\n    \"endTime\": \"2024-03-10T15:00\",\r\n    \"open\": 10.53,\r\n    \"high\": 12.12,\r\n    \"low\": 8.23,\r\n    \"close\": 9.01,\r\n    \"volume\": 55002\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_application_url}}/stock-data/stocks",
+          "host": [
+            "{{base_application_url}}"
+          ],
+          "path": [
+            "stock-data",
+            "stocks"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "base_application_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "base_token_url",
+      "value": "http://localhost:7000",
+      "type": "string"
+    }
+  ]
+}
